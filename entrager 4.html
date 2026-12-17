@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Hollow Knight</title>
+    <style>
+        :root {
+            --cor-fundo: #f4f6f9;
+            --cor-card: #ffffff;
+            --cor-texto: #1a202c;
+            --cor-primaria: #183C63;
+            --cor-secundaria: #3b82f6;
+        }
+
+        /* Seletor universal com transição suave */
+        * {
+            transition: background-color 0.3s ease;
+        }
+
+        body {
+            max-width: 100vw;
+            font-family: Arial, sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Estilos quando o tema escuro estiver ativo */
+        body.tema-escuro {
+            --cor-fundo: #0d1117;
+            --cor-card: #161b22;
+            --cor-texto: #e6edf3;
+        }
+
+        /* Destaque específico para o botão no modo escuro */
+        .tema-escuro .btn-tema-escuro {
+            background-color: var(--cor-secundaria);
+        }
+
+        header {
+            text-align: center;
+            padding: 24px 16px;
+            background-color: var(--cor-card);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        header img {
+            max-width: 350px;
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 12px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-tema-escuro {
+            background-color: var(--cor-primaria);
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            font-size: 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .boas-vindas {
+            text-align: center;
+            padding: 16px;
+        }
+
+        main {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        /* Card sem borda e com sombra suave */
+        article {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            justify-content: center;
+            background-color: var(--cor-card);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            margin: 16px;
+            gap: 16px;
+            padding: 16px;
+            flex: 1 1 25%;
+        }
+
+        article ul {
+            text-align: left;
+            padding-left: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 16px;
+            margin-top: 16px;
+        }
+
+        .btn-curtir {
+            background-color: var(--cor-primaria);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Tutorial Hollow Knight</h1>
+        <p><strong>Por:</strong> Kauan e Diogo</p>
+        <p>Guia inicial para jogadores</p>
+        <button class="btn-tema-escuro" onclick="alternarTema()">🌓 Alternar Tema</button>
+        <img src="hollow knight.webp" alt="Hollow Knight">
+    </header>
+
+    <section class="boas-vindas">
+        <h2>Primeiros passos</h2>
+        <p>Aprenda os comandos essenciais para explorar Hallownest.</p>
+    </section>
+
+    <main>
+        <article>
+            <h2>1. Movimentação e Ações</h2>
+            <ul>
+                <li><strong>Andar:</strong> Setas ou analógico.</li>
+                <li><strong>Pular:</strong> Espaço (PC) ou Botão A.</li>
+                <li><strong>Atacar:</strong> Z / X (PC) ou Botão X / Quadrado.</li>
+                <li><strong>Curar:</strong> Segure Shift Esquerdo ou Botão B / Círculo.</li>
+            </ul>
+        </article>
+
+        <article>
+            <h2>2. Sistema de Alma</h2>
+            <p>Atingir inimigos preenche o medidor branco de Alma.</p>
+            <ul>
+                <li><strong>Foco:</strong> Recupera máscaras de vida.</li>
+                <li><strong>Magias:</strong> Lança ataques espirituais.</li>
+            </ul>
+        </article>
+
+        <article>
+            <h2>3. Habilidades Principais</h2>
+            <ul>
+                <li><strong>Espírito Vingativo:</strong> Disparo à distância.</li>
+                <li><strong>Mergulho Desolador:</strong> Golpe aéreo para baixo.</li>
+                <li><strong>Manto de Asa de Mariposa:</strong> Esquiva rápida (Dash).</li>
+                <li><strong>Asas do Monarca:</strong> Pulo duplo no ar.</li>
+            </ul>
+        </article>
+
+        <article>
+            <h2>4. Dicas para Iniciantes</h2>
+            <ul>
+                <li><strong>Explore:</strong> Procure paredes quebráveis.</li>
+                <li><strong>Economize Alma:</strong> Guarde energia para curar em chefes.</li>
+                <li><strong>Use o Pogo:</strong> Ataque para baixo em espinhos para quicar.</li>
+                <li><strong>Bancos:</strong> Descanse para salvar e atualizar o mapa.</li>
+            </ul>
+        </article>
+    </main>
+
+    <footer>
+        <p>Gostou do guia?</p>
+        <button class="btn-curtir" onclick="curtir()">👍 Curtir (<span id="contador">0</span>)</button>
+    </footer>
+
+    <script>
+        let curtidas = 0;
+        function curtir() {
+            curtidas++;
+            document.getElementById("contador").innerText = curtidas;
+        }
+
+        function alternarTema() {
+            document.body.classList.toggle("tema-escuro");
+        }
+    </script>
+
+</body>
+</html>
